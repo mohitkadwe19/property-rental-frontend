@@ -1,0 +1,452 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuthStore, usePropertyStore } from "../../stores";
+import type { PropertyForm, PropertyType, Amenity } from "../../types";
+
+const propertyTypes: PropertyType[] = [
+  "house",
+  "apartment",
+  "cabin",
+  "villa",
+  "cottage",
+  "condo",
+];
+
+const amenitiesList: { value: Amenity; label: string }[] = [
+  { value: "wifi", label: "WiFi" },
+  { value: "parking", label: "Parking" },
+  { value: "pool", label: "Pool" },
+  { value: "kitchen", label: "Kitchen" },
+  { value: "ac", label: "Air Conditioning" },
+  { value: "heating", label: "Heating" },
+  { value: "washer", label: "Washer" },
+  { value: "dryer", label: "Dryer" },
+  { value: "tv", label: "TV" },
+  { value: "gym", label: "Gym" },
+  { value: "fireplace", label: "Fireplace" },
+  { value: "hot_tub", label: "Hot Tub" },
+  { value: "bbq", label: "BBQ" },
+  { value: "garden", label: "Garden" },
+];
+
+const initialFormData: PropertyForm = {
+  title: "",
+  description: "",
+  location: {
+    address: "",
+    city: "",
+    state: "",
+    country: "USA",
+    zipCode: "",
+  },
+  type: "apartment",
+  capacity: 2,
+  bedrooms: 1,
+  bathrooms: 1,
+  amenities: [],
+  pricePerNight: 100,
+  images: [],
+};
+
+export function AddProperty() {
+  const { user } = useAuthStore();
+  const { createProperty, isLoading, error } = usePropertyStore();
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState<PropertyForm>(initialFormData);
+  const [imageUrl, setImageUrl] = useState("");
+  const [validationError, setValidationError] = useState("");
+
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
+    const { name, value } = e.target;
+    if (name.startsWith("location.")) {
+      const locationField = name.split(".")[1];
+      setFormData((prev) => ({
+        ...prev,
+        location: { ...prev.location, [locationField]: value },
+      }));
+    } else if (
+      ["capacity", "bedrooms", "bathrooms", "pricePerNight"].includes(name)
+    ) {
+      setFormData((prev) => ({ ...prev, [name]: Number(value) }));
+    } else {
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    }
+  };
+
+  const handleAmenityToggle = (amenity: Amenity) => {
+    setFormData((prev) => ({
+      ...prev,
+      amenities: prev.amenities.includes(amenity)
+        ? prev.amenities.filter((a) => a !== amenity)
+        : [...prev.amenities, amenity],
+    }));
+  };
+
+  const handleAddImage = () => {
+    if (imageUrl.trim()) {
+      setFormData((prev) => ({
+        ...prev,
+        images: [...prev.images, imageUrl.trim()],
+      }));
+      setImageUrl("");
+    }
+  };
+
+  const handleRemoveImage = (index: number) => {
+    setFormData((prev) => ({
+      ...prev,
+      images: prev.images.filter((_, i) => i !== index),
+    }));
+  };
+
+  const validateForm = (): boolean => {
+    if (!formData.title.trim()) {
+      setValidationError("Title is required");
+      return false;
+    }
+    if (!formData.description.trim()) {
+      setValidationError("Description is required");
+      return false;
+    }
+    if (!formData.location.address.trim()) {
+      setValidationError("Address is required");
+      return false;
+    }
+    if (!formData.location.city.trim()) {
+      setValidationError("City is required");
+      return false;
+    }
+    if (!formData.location.state.trim()) {
+      setValidationError("State is required");
+      return false;
+    }
+    if (formData.pricePerNight < 1) {
+      setValidationError("Price must be at least $1");
+      return false;
+    }
+    if (formData.capacity < 1) {
+      setValidationError("Capacity must be at least 1");
+      return false;
+    }
+    if (formData.images.length === 0) {
+      setValidationError("At least one image is required");
+      return false;
+    }
+    return true;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setValidationError("");
+
+    if (!validateForm()) return;
+    if (!user?.id) return;
+
+    const success = await createProperty(user.id, formData);
+    if (success) {
+      navigate("/owner/properties");
+    }
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-gray-900">Add New Property</h1>
+        <p className="text-gray-600 mt-1">
+          Fill in the details to list your property
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-8">
+        {(error || validationError) && (
+          <div className="bg-red-50 text-red-600 p-4 rounded-lg">
+            {error || validationError}
+          </div>
+        )}
+
+        {/* Basic Information */}
+        <div className="bg-white p-6 rounded-lg border shadow-sm">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">
+            Basic Information
+          </h2>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Property Title *
+              </label>
+              <input
+                type="text"
+                name="title"
+                value={formData.title}
+                onChange={handleChange}
+                placeholder="e.g., Cozy Beach House"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Description *
+              </label>
+              <textarea
+                name="description"
+                value={formData.description}
+                onChange={handleChange}
+                rows={4}
+                placeholder="Describe your property..."
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Property Type *
+              </label>
+              <select
+                name="type"
+                value={formData.type}
+                onChange={handleChange}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                {propertyTypes.map((type) => (
+                  <option key={type} value={type}>
+                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* Location */}
+        <div className="bg-white p-6 rounded-lg border shadow-sm">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">Location</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Street Address *
+              </label>
+              <input
+                type="text"
+                name="location.address"
+                value={formData.location.address}
+                onChange={handleChange}
+                placeholder="123 Main Street"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                City *
+              </label>
+              <input
+                type="text"
+                name="location.city"
+                value={formData.location.city}
+                onChange={handleChange}
+                placeholder="Miami"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                State *
+              </label>
+              <input
+                type="text"
+                name="location.state"
+                value={formData.location.state}
+                onChange={handleChange}
+                placeholder="FL"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Country
+              </label>
+              <input
+                type="text"
+                name="location.country"
+                value={formData.location.country}
+                onChange={handleChange}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                ZIP Code
+              </label>
+              <input
+                type="text"
+                name="location.zipCode"
+                value={formData.location.zipCode}
+                onChange={handleChange}
+                placeholder="33139"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Property Details */}
+        <div className="bg-white p-6 rounded-lg border shadow-sm">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">
+            Property Details
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Max Guests *
+              </label>
+              <input
+                type="number"
+                name="capacity"
+                value={formData.capacity}
+                onChange={handleChange}
+                min="1"
+                max="20"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Bedrooms
+              </label>
+              <input
+                type="number"
+                name="bedrooms"
+                value={formData.bedrooms}
+                onChange={handleChange}
+                min="0"
+                max="20"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Bathrooms
+              </label>
+              <input
+                type="number"
+                name="bathrooms"
+                value={formData.bathrooms}
+                onChange={handleChange}
+                min="1"
+                max="20"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Price/Night ($) *
+              </label>
+              <input
+                type="number"
+                name="pricePerNight"
+                value={formData.pricePerNight}
+                onChange={handleChange}
+                min="1"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Amenities */}
+        <div className="bg-white p-6 rounded-lg border shadow-sm">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">
+            Amenities
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {amenitiesList.map(({ value, label }) => (
+              <label
+                key={value}
+                className={`flex items-center gap-2 p-3 border rounded-lg cursor-pointer transition-colors ${
+                  formData.amenities.includes(value)
+                    ? "bg-blue-50 border-blue-500"
+                    : "hover:bg-gray-50"
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={formData.amenities.includes(value)}
+                  onChange={() => handleAmenityToggle(value)}
+                  className="rounded text-blue-600"
+                />
+                <span className="text-sm">{label}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+
+        {/* Images */}
+        <div className="bg-white p-6 rounded-lg border shadow-sm">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">
+            Property Images *
+          </h2>
+          <div className="flex gap-2 mb-4">
+            <input
+              type="url"
+              value={imageUrl}
+              onChange={(e) => setImageUrl(e.target.value)}
+              placeholder="Enter image URL (e.g., https://picsum.photos/seed/myhouse/800/600)"
+              className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <button
+              type="button"
+              onClick={handleAddImage}
+              className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
+            >
+              Add
+            </button>
+          </div>
+          <p className="text-xs text-gray-500 mb-4">
+            Tip: Use https://picsum.photos/seed/YOUR_KEYWORD/800/600 for
+            placeholder images
+          </p>
+          {formData.images.length > 0 && (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {formData.images.map((url, index) => (
+                <div key={index} className="relative group">
+                  <img
+                    src={url}
+                    alt={`Property ${index + 1}`}
+                    className="w-full h-32 object-cover rounded-lg"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveImage(index)}
+                    className="absolute top-2 right-2 bg-red-500 text-white w-6 h-6 rounded-full text-xs opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    X
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Submit */}
+        <div className="flex gap-4">
+          <button
+            type="button"
+            onClick={() => navigate("/owner/properties")}
+            className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isLoading ? "Creating..." : "Create Property"}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}

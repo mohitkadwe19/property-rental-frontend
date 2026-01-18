@@ -1,0 +1,341 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "owner@test.com",
+      "password": "password123",
+      "name": "John Owner",
+      "role": "owner",
+      "phone": "1234567890",
+      "avatar": "https://i.pravatar.cc/150?u=owner1",
+      "isActive": true,
+      "createdAt": "2024-01-01T00:00:00Z"
+    },
+    {
+      "id": "2",
+      "email": "owner2@test.com",
+      "password": "password123",
+      "name": "Sarah Property",
+      "role": "owner",
+      "phone": "2345678901",
+      "avatar": "https://i.pravatar.cc/150?u=owner2",
+      "isActive": true,
+      "createdAt": "2024-01-05T00:00:00Z"
+    },
+    {
+      "id": "3",
+      "email": "customer@test.com",
+      "password": "password123",
+      "name": "Jane Customer",
+      "role": "customer",
+      "phone": "3456789012",
+      "avatar": "https://i.pravatar.cc/150?u=customer1",
+      "isActive": true,
+      "createdAt": "2024-01-10T00:00:00Z"
+    },
+    {
+      "id": "4",
+      "email": "customer2@test.com",
+      "password": "password123",
+      "name": "Mike Traveler",
+      "role": "customer",
+      "phone": "4567890123",
+      "avatar": "https://i.pravatar.cc/150?u=customer2",
+      "isActive": true,
+      "createdAt": "2024-01-12T00:00:00Z"
+    },
+    {
+      "id": "5",
+      "email": "admin@test.com",
+      "password": "password123",
+      "name": "Admin User",
+      "role": "admin",
+      "phone": "5678901234",
+      "avatar": "https://i.pravatar.cc/150?u=admin",
+      "isActive": true,
+      "createdAt": "2024-01-01T00:00:00Z"
+    }
+  ],
+  "properties": [
+    {
+      "id": "1",
+      "ownerId": "1",
+      "title": "Cozy Beach House",
+      "description": "A beautiful beach house with stunning ocean views. Perfect for family vacations with spacious rooms and modern amenities. Wake up to the sound of waves and enjoy breathtaking sunsets from the private deck.",
+      "location": {
+        "address": "123 Beach Road",
+        "city": "Miami",
+        "state": "FL",
+        "country": "USA",
+        "zipCode": "33139"
+      },
+      "type": "house",
+      "capacity": 6,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "amenities": [
+        "wifi",
+        "parking",
+        "pool",
+        "kitchen",
+        "ac",
+        "washer",
+        "dryer",
+        "tv"
+      ],
+      "pricePerNight": 250,
+      "images": [
+        "https://picsum.photos/seed/beach1/800/600",
+        "https://picsum.photos/seed/beach2/800/600",
+        "https://picsum.photos/seed/beach3/800/600"
+      ],
+      "status": "approved",
+      "isActive": true,
+      "blockedDates": [],
+      "createdAt": "2024-01-15T00:00:00Z"
+    },
+    {
+      "id": "2",
+      "ownerId": "1",
+      "title": "Downtown Modern Apartment",
+      "description": "Stylish apartment in the heart of the city. Walking distance to restaurants, shops, and entertainment. Ideal for business travelers or couples looking for a city getaway.",
+      "location": {
+        "address": "456 Main Street, Apt 12B",
+        "city": "New York",
+        "state": "NY",
+        "country": "USA",
+        "zipCode": "10001"
+      },
+      "type": "apartment",
+      "capacity": 2,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "amenities": [
+        "wifi",
+        "ac",
+        "kitchen",
+        "tv",
+        "gym",
+        "doorman"
+      ],
+      "pricePerNight": 180,
+      "images": [
+        "https://picsum.photos/seed/apt1/800/600",
+        "https://picsum.photos/seed/apt2/800/600"
+      ],
+      "status": "approved",
+      "isActive": true,
+      "blockedDates": [],
+      "createdAt": "2024-01-20T00:00:00Z"
+    },
+    {
+      "id": "3",
+      "ownerId": "2",
+      "title": "Mountain Retreat Cabin",
+      "description": "Escape to this peaceful cabin nestled in the mountains. Perfect for nature lovers with hiking trails nearby. Features a cozy fireplace and hot tub for relaxation.",
+      "location": {
+        "address": "789 Pine Trail",
+        "city": "Aspen",
+        "state": "CO",
+        "country": "USA",
+        "zipCode": "81611"
+      },
+      "type": "cabin",
+      "capacity": 4,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "amenities": [
+        "wifi",
+        "parking",
+        "fireplace",
+        "kitchen",
+        "hot_tub",
+        "heating"
+      ],
+      "pricePerNight": 200,
+      "images": [
+        "https://picsum.photos/seed/cabin1/800/600",
+        "https://picsum.photos/seed/cabin2/800/600",
+        "https://picsum.photos/seed/cabin3/800/600"
+      ],
+      "status": "approved",
+      "isActive": true,
+      "blockedDates": [],
+      "createdAt": "2024-01-25T00:00:00Z"
+    },
+    {
+      "id": "4",
+      "ownerId": "2",
+      "title": "Luxury Villa with Pool",
+      "description": "Stunning villa with private pool and garden. Spacious interiors with high-end finishes throughout. Perfect for large groups or special celebrations.",
+      "location": {
+        "address": "321 Palm Avenue",
+        "city": "Los Angeles",
+        "state": "CA",
+        "country": "USA",
+        "zipCode": "90210"
+      },
+      "type": "villa",
+      "capacity": 10,
+      "bedrooms": 5,
+      "bathrooms": 4,
+      "amenities": [
+        "wifi",
+        "parking",
+        "pool",
+        "kitchen",
+        "ac",
+        "washer",
+        "dryer",
+        "tv",
+        "bbq",
+        "garden"
+      ],
+      "pricePerNight": 500,
+      "images": [
+        "https://picsum.photos/seed/villa1/800/600",
+        "https://picsum.photos/seed/villa2/800/600",
+        "https://picsum.photos/seed/villa3/800/600",
+        "https://picsum.photos/seed/villa4/800/600"
+      ],
+      "status": "approved",
+      "isActive": true,
+      "blockedDates": [],
+      "createdAt": "2024-02-01T00:00:00Z"
+    },
+    {
+      "id": "5",
+      "ownerId": "1",
+      "title": "Charming Studio Near Park",
+      "description": "Cozy studio apartment perfect for solo travelers. Located near a beautiful park with great cafes nearby.",
+      "location": {
+        "address": "55 Park Lane",
+        "city": "Chicago",
+        "state": "IL",
+        "country": "USA",
+        "zipCode": "60601"
+      },
+      "type": "apartment",
+      "capacity": 2,
+      "bedrooms": 0,
+      "bathrooms": 1,
+      "amenities": [
+        "wifi",
+        "ac",
+        "kitchen",
+        "tv"
+      ],
+      "pricePerNight": 85,
+      "images": [
+        "https://picsum.photos/seed/studio1/800/600",
+        "https://picsum.photos/seed/studio2/800/600"
+      ],
+      "status": "pending",
+      "isActive": true,
+      "blockedDates": [],
+      "createdAt": "2024-02-10T00:00:00Z"
+    },
+    {
+      "id": "6",
+      "ownerId": "2",
+      "title": "Lakefront Cottage",
+      "description": "Peaceful cottage on the lake with private dock. Great for fishing and water activities. Enjoy stunning sunset views over the water.",
+      "location": {
+        "address": "100 Lake Shore Drive",
+        "city": "Lake Tahoe",
+        "state": "CA",
+        "country": "USA",
+        "zipCode": "96150"
+      },
+      "type": "cottage",
+      "capacity": 6,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "amenities": [
+        "wifi",
+        "parking",
+        "kitchen",
+        "fireplace",
+        "boat_dock",
+        "bbq"
+      ],
+      "pricePerNight": 275,
+      "images": [
+        "https://picsum.photos/seed/lake1/800/600",
+        "https://picsum.photos/seed/lake2/800/600"
+      ],
+      "status": "pending",
+      "isActive": true,
+      "blockedDates": [],
+      "createdAt": "2024-02-15T00:00:00Z"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "1",
+      "propertyId": "1",
+      "customerId": "3",
+      "checkIn": "2024-03-01",
+      "checkOut": "2024-03-05",
+      "guests": 4,
+      "totalPrice": 1000,
+      "status": "confirmed",
+      "createdAt": "2024-02-15T00:00:00Z"
+    },
+    {
+      "id": "2",
+      "propertyId": "2",
+      "customerId": "4",
+      "checkIn": "2024-03-10",
+      "checkOut": "2024-03-12",
+      "guests": 2,
+      "totalPrice": 360,
+      "status": "confirmed",
+      "createdAt": "2024-02-20T00:00:00Z"
+    },
+    {
+      "id": "3",
+      "propertyId": "3",
+      "customerId": "3",
+      "checkIn": "2024-03-15",
+      "checkOut": "2024-03-20",
+      "guests": 4,
+      "totalPrice": 1000,
+      "status": "pending",
+      "createdAt": "2024-02-25T00:00:00Z"
+    },
+    {
+      "id": "4",
+      "propertyId": "4",
+      "customerId": "4",
+      "checkIn": "2024-04-01",
+      "checkOut": "2024-04-07",
+      "guests": 8,
+      "totalPrice": 3000,
+      "status": "pending",
+      "createdAt": "2024-03-01T00:00:00Z"
+    },
+    {
+      "id": "5",
+      "propertyId": "1",
+      "customerId": "4",
+      "checkIn": "2024-02-10",
+      "checkOut": "2024-02-14",
+      "guests": 3,
+      "totalPrice": 1000,
+      "status": "completed",
+      "createdAt": "2024-01-25T00:00:00Z"
+    },
+    {
+      "id": "6",
+      "propertyId": "2",
+      "customerId": "3",
+      "checkIn": "2024-02-20",
+      "checkOut": "2024-02-22",
+      "guests": 2,
+      "totalPrice": 360,
+      "status": "cancelled",
+      "createdAt": "2024-02-01T00:00:00Z"
+    }
+  ]
+}
